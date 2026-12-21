@@ -29,9 +29,14 @@ tasks:
     cmds:
       - "{{.BIN}}/vitest run {{.CLI_ARGS}}"
 
-  check:
-    desc: Full local gate, changes nothing
+  test-lint:
+    desc: Check lint and format, changes nothing (what CI runs)
     cmds:
       - "{{.BIN}}/oxlint --deny-warnings"
       - "{{.BIN}}/oxfmt --check"
+
+  check:
+    desc: Full local gate, changes nothing
+    cmds:
+      - task: test-lint
       - task: test
