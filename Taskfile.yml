@@ -1,0 +1,37 @@
+---
+# `npx --no -- task <name>` runs the pinned Task from package-lock.json. All dev-only:
+# SillyTavern loads just what manifest.json lists.
+version: "3"
+
+vars:
+  BIN: "{{.ROOT_DIR}}/node_modules/.bin"
+
+tasks:
+  default:
+    desc: List every task
+    silent: true
+    cmds:
+      - "{{.TASK_EXE}} --list --sort none"
+
+  install:
+    desc: Install dev dependencies from package-lock.json
+    cmds:
+      - npm ci
+
+  lint:
+    desc: Fix and format
+    cmds:
+      - "{{.BIN}}/oxlint --fix --deny-warnings"
+      - "{{.BIN}}/oxfmt"
+
+  test:
+    desc: Run the unit tests once
+    cmds:
+      - "{{.BIN}}/vitest run {{.CLI_ARGS}}"
+
+  check:
+    desc: Full local gate, changes nothing
+    cmds:
+      - "{{.BIN}}/oxlint --deny-warnings"
+      - "{{.BIN}}/oxfmt --check"
+      - task: test

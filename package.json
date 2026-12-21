@@ -1,0 +1,14 @@
+{
+  "name": "sillytavern-ios-keepalive",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SillyTavern extension: keeps iPadOS and iOS from cutting off a reply when you switch tabs or apps.",
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "@go-task/cli": "^3.55.0",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "vitest": "^5.1.2"
+  }
+}

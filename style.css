@@ -1,0 +1,24 @@
+/* Size and layout come from SillyTavern's own #leftSendForm > div rule. */
+#ioskeep-button {
+  /* After the menu and the wand, so neither moves. */
+  order: 10;
+}
+
+#ioskeep-button[data-state="off"] {
+  opacity: 0.25;
+}
+
+#ioskeep-button[data-state="active"] {
+  color: var(--SmartThemeQuoteColor);
+  opacity: 1;
+}
+
+#ioskeep-button[data-state="locked"],
+#ioskeep-button[data-state="paused"] {
+  color: var(--golden, orange);
+  opacity: 1;
+}
+
+#ioskeep-settings small {
+  display: block;
+}
