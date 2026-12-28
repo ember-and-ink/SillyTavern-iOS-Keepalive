@@ -7,8 +7,8 @@
   "type": "module",
   "devDependencies": {
     "@go-task/cli": "^3.55.0",
-    "oxfmt": "^0.83.0",
-    "oxlint": "^1.97.0",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
     "vitest": "^5.1.2"
   }
 }
